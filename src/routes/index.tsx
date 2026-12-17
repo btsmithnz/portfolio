@@ -130,6 +130,14 @@ const PROJECTS: {
 		period: "2026 –",
 	},
 	{
+		title: "Traverse",
+		description:
+			"A GPS speedometer and route recorder for iOS and Android — from a quick speed check or a recorded drive to field work like spraying, with area and application-rate maths.",
+		url: "https://github.com/btsmithnz/traverse",
+		tone: "mint",
+		period: "2026 –",
+	},
+	{
 		title: "National Party",
 		description:
 			"The official website for the New Zealand National Party, featuring news, policy information, and member engagement tools.",
