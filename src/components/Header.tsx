@@ -2,9 +2,9 @@ import { useEffect, useState } from "react";
 import { cn } from "../lib/utils";
 
 const LINKS = [
-	{ label: "About", href: "#about" },
-	{ label: "Work", href: "#work" },
-	{ label: "Projects", href: "#projects" },
+	{ label: "About", href: "/#about" },
+	{ label: "Work", href: "/#work" },
+	{ label: "Projects", href: "/#projects" },
 ];
 
 export default function Header() {
@@ -28,7 +28,7 @@ export default function Header() {
 			)}
 		>
 			<div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5">
-				<a href="#top" className="font-display text-lg text-foreground">
+				<a href="/#top" className="font-display text-lg text-foreground">
 					Ben Smith
 				</a>
 				<nav className="flex items-center gap-0.5 text-sm font-medium sm:gap-1">
