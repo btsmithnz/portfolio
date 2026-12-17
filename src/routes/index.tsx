@@ -132,7 +132,7 @@ const PROJECTS: {
 	{
 		title: "Traverse",
 		description:
-			"A GPS speedometer and job recorder for lawn spraying — steady ground speed, swath and enclosed area, and L/ha maths, on iOS and Android.",
+			"A GPS speedometer and route recorder for iOS and Android — from a quick speed check or a recorded drive to field work like spraying, with area and application-rate maths.",
 		url: "https://github.com/btsmithnz/traverse",
 		tone: "mint",
 		period: "2026 –",
