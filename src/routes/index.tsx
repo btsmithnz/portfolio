@@ -130,6 +130,14 @@ const PROJECTS: {
 		period: "2026 –",
 	},
 	{
+		title: "Traverse",
+		description:
+			"A GPS speedometer and job recorder for lawn spraying — steady ground speed, swath and enclosed area, and L/ha maths, on iOS and Android.",
+		url: "https://github.com/btsmithnz/traverse",
+		tone: "mint",
+		period: "2026 –",
+	},
+	{
 		title: "National Party",
 		description:
 			"The official website for the New Zealand National Party, featuring news, policy information, and member engagement tools.",
