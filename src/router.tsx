@@ -1,5 +1,6 @@
 import { createRouter } from "@tanstack/react-router";
 import { setupRouterSsrQueryIntegration } from "@tanstack/react-router-ssr-query";
+import NotFound from "./components/NotFound";
 import * as TanstackQuery from "./integrations/tanstack-query/root-provider";
 
 // Import the generated route tree
@@ -15,6 +16,7 @@ export const getRouter = () => {
 			...rqContext,
 		},
 
+		defaultNotFoundComponent: NotFound,
 		defaultPreload: "intent",
 	});
 

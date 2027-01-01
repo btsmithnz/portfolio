@@ -1,11 +1,58 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { Github, Instagram, Linkedin } from "../components/BrandIcons";
+import { buildSeoHead, SITE_URL } from "../lib/seo";
 import { TRAVERSE_LINKS } from "../lib/traverse";
 import { cn } from "../lib/utils";
 
 export const Route = createFileRoute("/")({
 	component: Portfolio,
+	head: () =>
+		buildSeoHead({
+			title: "Ben Smith — Software Engineer in Sydney",
+			description:
+				"Ben Smith is a software engineer in Sydney building AI software at Paradino and shipping web and mobile projects with TypeScript, React, Next.js, and Postgres.",
+			path: "/",
+			ogType: "profile",
+			ogImage: "/og-image.png",
+			ogImageAlt: "Ben Smith — Software engineer in Sydney",
+			jsonLd: {
+				"@context": "https://schema.org",
+				"@graph": [
+					{
+						"@type": "WebSite",
+						"@id": `${SITE_URL}/#website`,
+						url: `${SITE_URL}/`,
+						name: "Ben Smith",
+						description:
+							"Portfolio of Ben Smith, a software engineer in Sydney.",
+						inLanguage: "en",
+						author: { "@id": `${SITE_URL}/#person` },
+					},
+					{
+						"@type": "Person",
+						"@id": `${SITE_URL}/#person`,
+						name: `${PROFILE.name} ${PROFILE.surname}`,
+						givenName: PROFILE.name,
+						familyName: PROFILE.surname,
+						url: `${SITE_URL}/`,
+						image: `${SITE_URL}${PROFILE.avatar}`,
+						jobTitle: "Software Engineer",
+						description: PROFILE.intro,
+						worksFor: {
+							"@type": "Organization",
+							name: "Paradino",
+						},
+						homeLocation: {
+							"@type": "Place",
+							name: "Sydney, Australia",
+						},
+						knowsAbout: PROFILE.stack,
+						sameAs: SOCIALS.map((social) => social.url),
+					},
+				],
+			},
+		}),
 	headers: () => ({
 		"Cache-Control":
 			"public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400",
@@ -27,6 +74,7 @@ const PROFILE = {
 	],
 	stack: ["TypeScript", "React", "Next.js", "Postgres", "Claude Code"],
 	avatar: "/profile.jpeg",
+	avatarWebp: "/profile.webp",
 };
 
 const TONES = {
@@ -237,13 +285,18 @@ function HeroSection() {
 			<div className="mx-auto max-w-6xl">
 				{/* Photo is sized in em so it always matches the two-line headline */}
 				<div className="flex flex-col items-start gap-6 text-[clamp(3.25rem,7.4vw,6.25rem)] sm:flex-row sm:items-end sm:gap-[0.3em]">
-					<img
-						src={PROFILE.avatar}
-						alt={`${PROFILE.name} ${PROFILE.surname}`}
-						width={640}
-						height={640}
-						className="animate-photo-in aspect-square h-[1.84em] w-auto rounded-2xl object-cover ring-1 ring-foreground/10"
-					/>
+					<picture className="shrink-0">
+						<source srcSet={PROFILE.avatarWebp} type="image/webp" />
+						<img
+							src={PROFILE.avatar}
+							alt={`${PROFILE.name} ${PROFILE.surname}`}
+							width={640}
+							height={640}
+							fetchPriority="high"
+							decoding="async"
+							className="animate-photo-in aspect-square h-[1.84em] w-auto rounded-2xl object-cover ring-1 ring-foreground/10"
+						/>
+					</picture>
 					<h1 className="font-display leading-[0.92] text-foreground">
 						Hey{" "}
 						<span className="wave" aria-hidden="true">
