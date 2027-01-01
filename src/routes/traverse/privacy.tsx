@@ -1,4 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { TRAVERSE_LINKS } from "../../lib/traverse";
 
 export const Route = createFileRoute("/traverse/privacy")({
 	component: TraversePrivacy,
@@ -19,7 +20,7 @@ export const Route = createFileRoute("/traverse/privacy")({
 });
 
 const UPDATED = "18 December 2026";
-const CONTACT_URL = "https://github.com/btsmithnz/traverse/issues";
+const CONTACT_URL = TRAVERSE_LINKS.issues;
 
 const SECTIONS: { heading: string; body: React.ReactNode }[] = [
 	{
@@ -127,9 +128,12 @@ function TraversePrivacy() {
 	return (
 		<main className="px-5 pt-28 pb-24 md:pt-40">
 			<article className="mx-auto max-w-2xl">
-				<p className="text-sm font-semibold tracking-wide text-muted-foreground uppercase">
+				<Link
+					to="/traverse"
+					className="text-sm font-semibold tracking-wide text-muted-foreground uppercase transition-colors hover:text-foreground"
+				>
 					Traverse
-				</p>
+				</Link>
 				<h1 className="mt-3 font-display text-4xl leading-tight text-foreground md:text-5xl">
 					Privacy policy
 				</h1>
