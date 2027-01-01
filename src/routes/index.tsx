@@ -104,6 +104,7 @@ const PROJECTS: {
 	tone: Tone;
 	// When the project was live — leave out to hide
 	period?: string;
+	retired?: boolean;
 }[] = [
 	{
 		title: "Prenso",
@@ -124,10 +125,11 @@ const PROJECTS: {
 	{
 		title: "Seoteric",
 		description:
-			"An AI agent that audits, ranks, and fixes your site's SEO — tracking Core Web Vitals, backlinks, keyword rankings, and technical issues across multiple sites.",
-		url: "https://seoteric.app",
+			"An AI agent that audited, ranked, and fixed site SEO — tracking Core Web Vitals, backlinks, keyword rankings, and technical issues across multiple sites.",
+		url: "https://github.com/btsmithnz/seoteric",
 		tone: "sky",
-		period: "2026 –",
+		period: "2026",
+		retired: true,
 	},
 	{
 		title: "Traverse",
@@ -344,12 +346,13 @@ function ExperienceSection() {
 	);
 }
 
-// Show where a card goes: the site's address, or GitHub for code-only projects
-const linkLabel = (url: string) => {
+// Show where a card goes: the site's address, or GitHub for code-only/archived projects
+const linkLabel = (url: string, retired?: boolean) => {
 	const { hostname } = new URL(url);
-	return hostname === "github.com"
-		? "View on GitHub"
-		: hostname.replace(/^www\./, "");
+	if (hostname === "github.com") {
+		return retired ? "View archive on GitHub" : "View on GitHub";
+	}
+	return hostname.replace(/^www\./, "");
 };
 
 function ProjectsSection() {
@@ -362,6 +365,9 @@ function ProjectsSection() {
 				<div className="grid grid-cols-1 gap-4 md:grid-cols-2">
 					{PROJECTS.map((project, index) => {
 						const featured = index === 0;
+						const meta = [project.period, project.retired && "Retired"]
+							.filter(Boolean)
+							.join(" · ");
 						return (
 							<a
 								key={project.title}
@@ -386,9 +392,9 @@ function ProjectsSection() {
 										>
 											{project.title}
 										</h3>
-										{project.period && (
+										{meta && (
 											<p className="mt-3 font-mono text-sm text-ink/60">
-												{project.period}
+												{meta}
 											</p>
 										)}
 									</div>
@@ -405,7 +411,7 @@ function ProjectsSection() {
 									{project.description}
 								</p>
 								<p className="mt-8 font-mono text-sm font-medium underline decoration-ink/30 underline-offset-4 transition-colors group-hover:decoration-ink">
-									{linkLabel(project.url)}
+									{linkLabel(project.url, project.retired)}
 								</p>
 							</a>
 						);
