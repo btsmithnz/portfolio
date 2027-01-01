@@ -101,6 +101,7 @@ const EXPERIENCE: {
 type ProjectLink = {
 	label: string;
 	url: string;
+	badge?: string;
 };
 
 const PROJECTS: {
@@ -148,7 +149,7 @@ const PROJECTS: {
 		period: "2026 –",
 		links: [
 			{ label: "App Store", url: TRAVERSE_LINKS.appStore },
-			{ label: "Play Store beta", url: "/traverse#play-store" },
+			{ label: "Play Store", url: "/traverse#play-store", badge: "Beta" },
 			{ label: "GitHub", url: TRAVERSE_LINKS.github },
 		],
 	},
@@ -459,9 +460,16 @@ function ProjectsSection() {
 											<CardLink
 												key={link.label}
 												href={link.url}
-												className="underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-ink"
+												className="group/link inline-flex items-center gap-1.5"
 											>
-												{link.label}
+												<span className="underline decoration-ink/30 underline-offset-4 transition-colors group-hover/link:decoration-ink">
+													{link.label}
+												</span>
+												{link.badge && (
+													<span className="rounded-md bg-ink/10 px-1.5 py-0.5 text-[11px] font-medium uppercase tracking-wider text-ink/75">
+														{link.badge}
+													</span>
+												)}
 											</CardLink>
 										))}
 									</div>

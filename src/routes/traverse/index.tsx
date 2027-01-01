@@ -75,12 +75,15 @@ function TraversePage() {
 						id="play-store"
 						className="flex flex-col rounded-2xl bg-sun p-7 text-ink md:p-9"
 					>
-						<p className="font-mono text-sm text-ink/65">
-							Android · Closed beta
-						</p>
-						<h2 className="mt-3 font-display text-3xl leading-tight">
-							Play Store
-						</h2>
+						<p className="font-mono text-sm text-ink/65">Android</p>
+						<div className="mt-3 flex flex-wrap items-center gap-2.5">
+							<h2 className="font-display text-3xl leading-tight">
+								Play Store
+							</h2>
+							<span className="rounded-md bg-ink/10 px-2 py-0.5 font-mono text-xs font-medium uppercase tracking-wider text-ink/75">
+								Beta
+							</span>
+						</div>
 						<p className="mt-4 leading-relaxed text-ink/80">
 							Google Play requires a closed test before public release. Sign up
 							in two quick steps using the same Google account you use in the
