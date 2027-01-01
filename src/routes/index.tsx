@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { Github, Instagram, Linkedin } from "../components/BrandIcons";
+import { TRAVERSE_LINKS } from "../lib/traverse";
 import { cn } from "../lib/utils";
 
 export const Route = createFileRoute("/")({
@@ -97,6 +98,12 @@ const EXPERIENCE: {
 	},
 ];
 
+type ProjectLink = {
+	label: string;
+	url: string;
+	badge?: string;
+};
+
 const PROJECTS: {
 	title: string;
 	description: string;
@@ -105,6 +112,8 @@ const PROJECTS: {
 	// When the project was live — leave out to hide
 	period?: string;
 	retired?: boolean;
+	// Optional explicit action links shown at the bottom of the card
+	links?: ProjectLink[];
 }[] = [
 	{
 		title: "Prenso",
@@ -135,9 +144,14 @@ const PROJECTS: {
 		title: "Traverse",
 		description:
 			"A GPS speedometer and route recorder for iOS and Android — from a quick speed check or a recorded drive to field work like spraying, with area and application-rate maths.",
-		url: "https://github.com/btsmithnz/traverse",
+		url: "/traverse",
 		tone: "mint",
 		period: "2026 –",
+		links: [
+			{ label: "App Store", url: TRAVERSE_LINKS.appStore },
+			{ label: "Play Store", url: "/traverse#play-store", badge: "Beta" },
+			{ label: "GitHub", url: TRAVERSE_LINKS.github },
+		],
 	},
 	{
 		title: "National Party",
@@ -348,12 +362,37 @@ function ExperienceSection() {
 
 // Show where a card goes: the site's address, or GitHub for code-only/archived projects
 const linkLabel = (url: string, retired?: boolean) => {
+	if (!url.startsWith("http")) {
+		return url;
+	}
 	const { hostname } = new URL(url);
 	if (hostname === "github.com") {
 		return retired ? "View archive on GitHub" : "View on GitHub";
 	}
 	return hostname.replace(/^www\./, "");
 };
+
+function CardLink({
+	href,
+	className,
+	children,
+}: {
+	href: string;
+	className?: string;
+	children: React.ReactNode;
+}) {
+	const external = href.startsWith("http");
+	return (
+		<a
+			href={href}
+			target={external ? "_blank" : undefined}
+			rel={external ? "noopener noreferrer" : undefined}
+			className={className}
+		>
+			{children}
+		</a>
+	);
+}
 
 function ProjectsSection() {
 	return (
@@ -369,13 +408,10 @@ function ProjectsSection() {
 							.filter(Boolean)
 							.join(" · ");
 						return (
-							<a
+							<article
 								key={project.title}
-								href={project.url}
-								target="_blank"
-								rel="noopener noreferrer"
 								className={cn(
-									"group flex flex-col rounded-2xl p-7 text-ink transition-transform duration-300 hover:-translate-y-1 md:p-9",
+									"group relative flex flex-col rounded-2xl p-7 text-ink transition-transform duration-300 hover:-translate-y-1 md:p-9",
 									TONES[project.tone],
 									featured && "md:col-span-2 md:min-h-80 md:p-12",
 								)}
@@ -390,7 +426,12 @@ function ProjectsSection() {
 													: "text-3xl md:text-4xl",
 											)}
 										>
-											{project.title}
+											<CardLink
+												href={project.url}
+												className="rounded-sm after:absolute after:inset-0"
+											>
+												{project.title}
+											</CardLink>
 										</h3>
 										{meta && (
 											<p className="mt-3 font-mono text-sm text-ink/60">
@@ -398,8 +439,11 @@ function ProjectsSection() {
 											</p>
 										)}
 									</div>
-									<span className="grid size-11 shrink-0 place-items-center rounded-xl bg-ink text-paper transition-transform duration-300 group-hover:rotate-45">
-										<ArrowUpRight size={22} aria-hidden="true" />
+									<span
+										aria-hidden="true"
+										className="grid size-11 shrink-0 place-items-center rounded-xl bg-ink text-paper transition-transform duration-300 group-hover:rotate-45"
+									>
+										<ArrowUpRight size={22} />
 									</span>
 								</div>
 								<p
@@ -410,10 +454,31 @@ function ProjectsSection() {
 								>
 									{project.description}
 								</p>
-								<p className="mt-8 font-mono text-sm font-medium underline decoration-ink/30 underline-offset-4 transition-colors group-hover:decoration-ink">
-									{linkLabel(project.url, project.retired)}
-								</p>
-							</a>
+								{project.links ? (
+									<div className="relative z-10 mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-sm font-medium">
+										{project.links.map((link) => (
+											<CardLink
+												key={link.label}
+												href={link.url}
+												className="group/link inline-flex items-center gap-1.5"
+											>
+												<span className="underline decoration-ink/30 underline-offset-4 transition-colors group-hover/link:decoration-ink">
+													{link.label}
+												</span>
+												{link.badge && (
+													<span className="rounded-md bg-ink/10 px-1.5 py-0.5 text-[11px] font-medium uppercase tracking-wider text-ink/75">
+														{link.badge}
+													</span>
+												)}
+											</CardLink>
+										))}
+									</div>
+								) : (
+									<p className="mt-8 font-mono text-sm font-medium underline decoration-ink/30 underline-offset-4 transition-colors group-hover:decoration-ink">
+										{linkLabel(project.url, project.retired)}
+									</p>
+								)}
+							</article>
 						);
 					})}
 				</div>
