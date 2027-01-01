@@ -1,18 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { buildSeoHead } from "../../lib/seo";
 import { TRAVERSE_LINKS } from "../../lib/traverse";
 
 export const Route = createFileRoute("/traverse/privacy")({
 	component: TraversePrivacy,
-	head: () => ({
-		meta: [
-			{ title: "Traverse privacy policy" },
-			{
-				name: "description",
-				content:
-					"Traverse has no accounts, servers, analytics or ads. Your routes stay on your phone.",
-			},
-		],
-	}),
+	head: () =>
+		buildSeoHead({
+			title: "Traverse Privacy Policy — Ben Smith",
+			description:
+				"Traverse has no accounts, servers, analytics or ads. Your GPS routes stay stored locally on your phone.",
+			path: "/traverse/privacy",
+			ogImage: "/og-traverse.png",
+			ogImageAlt: "Traverse — GPS speedometer and route recorder",
+		}),
 	headers: () => ({
 		"Cache-Control":
 			"public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400",

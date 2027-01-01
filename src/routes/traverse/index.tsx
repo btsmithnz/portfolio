@@ -1,20 +1,44 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Github } from "../../components/BrandIcons";
+import { buildSeoHead, SITE_URL } from "../../lib/seo";
 import { TRAVERSE_LINKS } from "../../lib/traverse";
 
 export const Route = createFileRoute("/traverse/")({
 	component: TraversePage,
-	head: () => ({
-		meta: [
-			{ title: "Traverse — GPS speedometer & route recorder" },
-			{
-				name: "description",
-				content:
-					"Download Traverse on the App Store for iOS, or join the Play Store closed beta for Android.",
+	head: () =>
+		buildSeoHead({
+			title: "Traverse — GPS Speedometer & Route Recorder",
+			description:
+				"A free, offline GPS speedometer and route recorder for iOS and Android with area and application-rate maths. No accounts, no ads — data stays on your phone.",
+			path: "/traverse",
+			ogImage: "/og-traverse.png",
+			ogImageAlt: "Traverse — GPS speedometer and route recorder",
+			jsonLd: {
+				"@context": "https://schema.org",
+				"@type": "MobileApplication",
+				name: "Traverse",
+				description:
+					"A GPS speedometer and route recorder for iOS and Android — from a quick speed check or a recorded drive to field work like spraying, with area and application-rate maths.",
+				operatingSystem: "iOS, Android",
+				applicationCategory: "UtilitiesApplication",
+				url: `${SITE_URL}/traverse`,
+				downloadUrl: TRAVERSE_LINKS.appStore,
+				installUrl: [TRAVERSE_LINKS.appStore, TRAVERSE_LINKS.playOptIn],
+				image: `${SITE_URL}/og-traverse.png`,
+				offers: {
+					"@type": "Offer",
+					price: "0",
+					priceCurrency: "USD",
+				},
+				author: {
+					"@type": "Person",
+					"@id": `${SITE_URL}/#person`,
+					name: "Ben Smith",
+					url: `${SITE_URL}/`,
+				},
 			},
-		],
-	}),
+		}),
 	headers: () => ({
 		"Cache-Control":
 			"public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400",
