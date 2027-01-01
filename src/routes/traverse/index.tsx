@@ -11,7 +11,7 @@ export const Route = createFileRoute("/traverse/")({
 			{
 				name: "description",
 				content:
-					"Download Traverse on the App Store for iOS, or join the Android closed beta on Google Play.",
+					"Download Traverse on the App Store for iOS, or join the Play Store closed beta for Android.",
 			},
 		],
 	}),
@@ -48,9 +48,11 @@ function TraversePage() {
 
 				<div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2">
 					<section className="flex flex-col rounded-2xl bg-mint p-7 text-ink md:p-9">
-						<p className="font-mono text-sm text-ink/65">iOS · App Store</p>
+						<p className="font-mono text-sm text-ink/65">
+							iOS · iPhone &amp; iPad
+						</p>
 						<h2 className="mt-3 font-display text-3xl leading-tight">
-							iPhone &amp; iPad
+							App Store
 						</h2>
 						<p className="mt-4 flex-1 leading-relaxed text-ink/80">
 							Live now on the App Store. Free to download, with no accounts or
@@ -70,14 +72,14 @@ function TraversePage() {
 					</section>
 
 					<section
-						id="android"
+						id="play-store"
 						className="flex flex-col rounded-2xl bg-sun p-7 text-ink md:p-9"
 					>
 						<p className="font-mono text-sm text-ink/65">
 							Android · Closed beta
 						</p>
 						<h2 className="mt-3 font-display text-3xl leading-tight">
-							Google Play beta
+							Play Store
 						</h2>
 						<p className="mt-4 leading-relaxed text-ink/80">
 							Google Play requires a closed test before public release. Sign up
@@ -124,7 +126,7 @@ function TraversePage() {
 										rel="noopener noreferrer"
 										className="mt-3 inline-flex items-center gap-1.5 rounded-xl border border-ink/20 bg-white px-4 py-2.5 text-sm font-semibold text-ink transition-colors duration-200 hover:border-ink/50"
 									>
-										Open Google Play opt-in
+										Open Play Store opt-in
 										<ArrowUpRight size={16} aria-hidden="true" />
 									</a>
 								</div>

@@ -148,7 +148,7 @@ const PROJECTS: {
 		period: "2026 –",
 		links: [
 			{ label: "App Store", url: TRAVERSE_LINKS.appStore },
-			{ label: "Android beta", url: "/traverse#android" },
+			{ label: "Play Store beta", url: "/traverse#play-store" },
 			{ label: "GitHub", url: TRAVERSE_LINKS.github },
 		],
 	},
